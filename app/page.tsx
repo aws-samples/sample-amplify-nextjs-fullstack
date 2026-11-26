@@ -6,8 +6,9 @@ import { backend } from "@/lib/backend";
 export default function Home() {
   const [email, setEmail] = useState<string | null>(null);
   const [checking, setChecking] = useState(true);
-  const [message, setMessage] = useState("");
 
+  // Creating the client on the home page also finishes a managed sign-in:
+  // the user comes back here, and the SDK exchanges the one-time code for a session.
   useEffect(() => {
     backend().auth.getSession().then(({ data }) => {
       setEmail(data.session?.user.email ?? null);
@@ -15,22 +16,13 @@ export default function Home() {
     });
   }, []);
 
-  async function signUp(form: FormData) {
-    const { error } = await backend().auth.signUp.email({
-      email: String(form.get("email")),
-      password: String(form.get("password")),
-    });
-    if (error) return setMessage(error.code ?? "Sign-up failed");
-    location.reload();
-  }
-
-  async function signIn(form: FormData) {
-    const { error } = await backend().auth.signIn.email({
-      email: String(form.get("email")),
-      password: String(form.get("password")),
-    });
-    if (error) return setMessage(error.code ?? "Sign-in failed");
-    location.reload();
+  function goToManagedPage(page?: "sign-up") {
+    location.assign(
+      backend().auth.hostedSignInUrl({
+        redirectUri: `${location.origin}/`,
+        page,
+      }),
+    );
   }
 
   async function signOut() {
@@ -42,14 +34,11 @@ export default function Home() {
 
   if (!email) {
     return (
-      <form action={signUp}>
-        <h1>Auth test</h1>
-        <input name="email" type="email" placeholder="Email" required />
-        <input name="password" type="password" placeholder="Password" required minLength={8} />
-        <button>Sign up</button>
-        <button formAction={signIn}>Sign in</button>
-        <p>{message}</p>
-      </form>
+      <main>
+        <h1>Tasks</h1>
+        <button onClick={() => goToManagedPage()}>Sign in</button>
+        <button onClick={() => goToManagedPage("sign-up")}>Create account</button>
+      </main>
     );
   }
 

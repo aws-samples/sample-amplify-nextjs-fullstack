@@ -3,12 +3,32 @@
   "env": {
     "production": {
       "backend": {
-        "auth": {}
+        "auth": {
+          "appName": "Tasks",
+          "emailAndPassword": {
+            "enabled": true
+          },
+          "platform": {
+            "hostedUi": {
+              "enabled": true
+            }
+          }
+        }
       }
     },
     "preview": {
       "backend": {
-        "auth": {}
+        "auth": {
+          "appName": "Tasks",
+          "emailAndPassword": {
+            "enabled": true
+          },
+          "platform": {
+            "hostedUi": {
+              "enabled": true
+            }
+          }
+        }
       }
     }
   },
@@ -22,6 +42,11 @@
       "appName": "Tasks",
       "emailAndPassword": {
         "enabled": true
+      },
+      "platform": {
+        "hostedUi": {
+          "enabled": true
+        }
       },
       "trustedOrigins": [
         "http://localhost:3000"
