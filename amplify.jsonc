@@ -1,13 +1,31 @@
 {
-  "name": "nextjs-tasks",
+  "name": "tasks",
   "env": {
-    "production": {},
-    "preview": {}
+    "production": {
+      "backend": {
+        "auth": {}
+      }
+    },
+    "preview": {
+      "backend": {
+        "auth": {}
+      }
+    }
   },
   "deploy": {
     "install": "npm ci",
     "build": "npx @aws-amplifygen3/adapter-nextjs",
     "output_directory": ".amplify"
   },
-  "backend": {}
+  "backend": {
+    "auth": {
+      "appName": "Tasks",
+      "emailAndPassword": {
+        "enabled": true
+      },
+      "trustedOrigins": [
+        "http://localhost:3000"
+      ]
+    }
+  }
 }
