@@ -11,7 +11,7 @@ export default function TasksPage() {
     <main>
       <h1>Tasks</h1>
       {/* The task list reads the session cookie, so it renders on each request. */}
-      <Suspense fallback={<p>Loading your tasks…</p>}>
+      <Suspense fallback={<p className="muted">Loading your tasks…</p>}>
         <TaskList />
       </Suspense>
     </main>
@@ -30,20 +30,20 @@ async function TaskList() {
 
   return (
     <>
-      <p>
+      <p className="account">
         Signed in as {user.email} <SignOutButton />
       </p>
 
-      <form action={addTask}>
+      <form action={addTask} className="task-form add-form">
         <input name="title" placeholder="New task" required maxLength={200} />
         <input name="due_date" type="date" aria-label="Due date" />
-        <button>Add</button>
+        <button className="button">Add</button>
       </form>
 
       {tasks.length === 0 ? (
-        <p>No tasks yet.</p>
+        <p className="muted">No tasks yet.</p>
       ) : (
-        <ul>
+        <ul className="tasks">
           {tasks.map((task) => (
             <TaskItem key={task.id} task={task} />
           ))}
@@ -55,24 +55,27 @@ async function TaskList() {
 
 function TaskItem({ task }: { task: Task }) {
   return (
-    <li>
+    <li className={task.done ? "task done" : "task"}>
+      <div className="task-text">
+        <span className="task-title">{task.title}</span>
+        {task.due_date && <span className="task-due">Due {formatDate(task.due_date)}</span>}
+      </div>
+
       <form action={setDone.bind(null, task.id, !task.done)}>
-        <button>{task.done ? "Undo" : "Done"}</button>
+        <button className="text-button">{task.done ? "Undo" : "Done"}</button>
       </form>
-      <span style={{ textDecoration: task.done ? "line-through" : undefined }}>{task.title}</span>
-      {task.due_date && <span> (due {formatDate(task.due_date)})</span>}
 
       <details>
-        <summary>Edit</summary>
-        <form action={updateTask.bind(null, task.id)}>
-          <input name="title" defaultValue={task.title} required maxLength={200} />
+        <summary className="text-button">Edit</summary>
+        <form action={updateTask.bind(null, task.id)} className="task-form">
+          <input name="title" defaultValue={task.title} required maxLength={200} aria-label="Title" />
           <input name="due_date" type="date" defaultValue={task.due_date ?? ""} aria-label="Due date" />
-          <button>Save</button>
+          <button className="button">Save</button>
         </form>
       </details>
 
       <form action={deleteTask.bind(null, task.id)}>
-        <button>Delete</button>
+        <button className="text-button">Delete</button>
       </form>
     </li>
   );

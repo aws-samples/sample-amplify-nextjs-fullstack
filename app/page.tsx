@@ -25,14 +25,48 @@ export default function Home() {
     );
   }
 
-  if (checking) return <p>Checking sign-in…</p>;
+  if (checking) {
+    return (
+      <main>
+        <p className="muted">Checking sign-in…</p>
+      </main>
+    );
+  }
 
   return (
     <main>
-      <h1>Tasks</h1>
-      <p>Keep track of what you need to do, with due dates. Sign in to see your tasks.</p>
-      <button onClick={() => goToManagedPage()}>Sign in</button>
-      <button onClick={() => goToManagedPage("sign-up")}>Create account</button>
+      <h1 className="display">Tasks</h1>
+      <p className="intro">Keep track of what you need to do, with due dates. Sign in to see your tasks.</p>
+      <div className="actions">
+        <button className="button" onClick={() => goToManagedPage()}>Sign in</button>
+        <button className="button-secondary" onClick={() => goToManagedPage("sign-up")}>Create account</button>
+      </div>
+
+      {/* A static preview of the task list, styled like the real one. */}
+      <ul className="preview" aria-hidden="true">
+        {sampleTasks.map((task) => (
+          <li key={task.title} className={task.done ? "task done" : "task"}>
+            <div className="task-text">
+              <span className="task-title">{task.title}</span>
+              {task.dueInDays !== undefined && <span className="task-due">Due {daysFromToday(task.dueInDays)}</span>}
+            </div>
+          </li>
+        ))}
+      </ul>
     </main>
   );
+}
+
+const sampleTasks = [
+  { title: "Plan the team offsite", dueInDays: 3, done: false },
+  { title: "Renew the domain", dueInDays: 9, done: false },
+  { title: "Call the plumber", done: false },
+  { title: "Write the release notes", done: true },
+];
+
+// Sample due dates count from today, so the preview never looks out of date.
+function daysFromToday(days: number) {
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 }

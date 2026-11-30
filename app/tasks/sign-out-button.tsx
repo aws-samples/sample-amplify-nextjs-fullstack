@@ -12,5 +12,9 @@ export function SignOutButton() {
     router.replace("/");
   }
 
-  return <button onClick={signOut}>Sign out</button>;
+  return (
+    <button className="text-button" onClick={signOut}>
+      Sign out
+    </button>
+  );
 }
