@@ -4,6 +4,8 @@ This sample is a full-stack task app built with Next.js 16 (server-side renderin
 
 Deploy this app with only the `aws amplifygen3` commands in this README.
 
+This sample is for learning and demonstration. It isn't meant for production use as is.
+
 ## Deploy
 
 Requirements: the latest AWS CLI v2 and AWS credentials.
@@ -75,4 +77,13 @@ This deletes the app's preview and production environments. It also deletes the 
 
 ## Learn more
 
+- [AWS Amplify](https://aws.amazon.com/amplify/)
 - [AWS Amplify documentation](https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html)
+
+## Security
+
+See [CONTRIBUTING](CONTRIBUTING.md#security-issue-notifications) for more information.
+
+## License
+
+This sample is licensed under the MIT-0 License. See the [LICENSE](LICENSE) file.
